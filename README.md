@@ -18,14 +18,14 @@
 
 ### 直接阅读链接（给不能递归展开仓库的工具用）
 
-- 主协议 v0.3.24：https://raw.githubusercontent.com/25283531/aging-device-open-protocol/master/protocol/ajp1-main-v0.3.24.md
-- 线级规范 v0.4（冻结版）：https://raw.githubusercontent.com/25283531/aging-device-open-protocol/master/wire/ajp1-wire-v0.4.md
-- ChatGPT 对 v0.4.9 的评审：https://github.com/25283531/aging-device-open-protocol/blob/master/reviews/chatgpt-v0.4.9-review.md
-- DeepSeek 对 v0.4.9 的评审：https://github.com/25283531/aging-device-open-protocol/blob/master/reviews/deepseek-v0.4.9-review.md
-- 测试向量验证脚本：https://raw.githubusercontent.com/25283531/aging-device-open-protocol/master/tools/verify_vectors.py
-- 翻转测试工具：https://raw.githubusercontent.com/25283531/aging-device-open-protocol/master/tools/flip_test.py
-- LLM 间压缩通信格式 v1：https://raw.githubusercontent.com/25283531/aging-device-open-protocol/master/reviews/llm-compact-v1.md
-- v0.4 冻结记录：https://raw.githubusercontent.com/25283531/aging-device-open-protocol/master/reviews/freeze-v0.4.md
+- 主协议 v0.3.24：https://raw.githubusercontent.com/ajp1-dev/aging-device-open-protocol/master/protocol/ajp1-main-v0.3.24.md
+- 线级规范 v0.4（冻结版）：https://raw.githubusercontent.com/ajp1-dev/aging-device-open-protocol/master/wire/ajp1-wire-v0.4.md
+- ChatGPT 对 v0.4.9 的评审：https://github.com/ajp1-dev/aging-device-open-protocol/blob/master/reviews/chatgpt-v0.4.9-review.md
+- DeepSeek 对 v0.4.9 的评审：https://github.com/ajp1-dev/aging-device-open-protocol/blob/master/reviews/deepseek-v0.4.9-review.md
+- 测试向量验证脚本：https://raw.githubusercontent.com/ajp1-dev/aging-device-open-protocol/master/tools/verify_vectors.py
+- 翻转测试工具：https://raw.githubusercontent.com/ajp1-dev/aging-device-open-protocol/master/tools/flip_test.py
+- LLM 间压缩通信格式 v1：https://raw.githubusercontent.com/ajp1-dev/aging-device-open-protocol/master/reviews/llm-compact-v1.md
+- v0.4 冻结记录：https://raw.githubusercontent.com/ajp1-dev/aging-device-open-protocol/master/reviews/freeze-v0.4.md
 
 ## 架构一句话
 
