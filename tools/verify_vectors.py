@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-r"""AJP1 wire-spec v0.4.22 test vectors -- independent reproduction.
+r"""AJP1 wire-spec v0.4 (frozen) test vectors -- independent reproduction.
 
 Usage:  pip install cbor2 cryptography
         python3 tools/verify_vectors.py   # exit 0 = V1-V13 reproduce byte-for-byte
@@ -124,6 +124,14 @@ Changes vs v0.4.3 (v4 script):
   channel: gateway-local sound+light + app push, no MQTT event and no
   gateway event 32 (event 30 is device_revoked and 31 is
   pair_attempt_blocked, neither fits).
+- v0.4 FROZEN (2026-12-13): the v0.4.22 draft froze as v0.4 after a merged
+  0 P0 / 0 P1 review (DeepSeek PASS; ChatGPT HOLD purely procedural --
+  static review clean, scripts not run for the 14th round). No vector
+  changed; W§11.2 gained one scope sentence (APP push is vendor-backend,
+  consumes no AJP1 event number). The only execution-logic change in
+  either tool is the spec-file selection: a two-component file (v0.4)
+  is the frozen release and outranks three-component drafts (v0.4.22)
+  of the same line, so both tools now verify wire/ajp1-wire-v0.4.md.
   DOC still 143; flip classification still 155/139/170/27.
 Vectors 1, 3, 5, 7 are unchanged from v0.4.3 and are re-verified here.
 """
@@ -278,8 +286,16 @@ def _doc_path():
         cands = glob.glob(os.path.join(base, "wire", "ajp1-wire-v*.md"))
         if cands:
             def ver(p):
-                m = re.search(r"v(\d+)\.(\d+)\.(\d+)\.md$", p)
-                return tuple(map(int, m.groups())) if m else (0, 0, 0)
+                m = re.search(r"v(\d+)\.(\d+)(?:\.(\d+))?\.md$", p)
+                if not m:
+                    return (0, 0, 0, 0)
+                major, minor, patch = m.groups()
+                # A two-component file (v0.4) is the frozen release of that
+                # line and outranks every three-component draft (v0.4.22)
+                # of the same line; a higher minor line still wins overall.
+                if patch is None:
+                    return (int(major), int(minor), 1, 0)
+                return (int(major), int(minor), 0, int(patch))
             return max(cands, key=ver)
     raise SystemExit("wire spec .md not found (looked in wire/ next to tools/ and cwd)")
 _DOC = open(_doc_path(), encoding="utf-8").read()

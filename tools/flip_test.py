@@ -19,15 +19,17 @@ somewhere later on the line" rule overcounts 4 non-label lines (15.4 M2
 pubkey note, 15.13 CRL common-input line, 15.13 map(3)/map(1) decompositions)
 because the hex does not directly follow the colon.
 
-Expected classification (spec section 16, v0.4.22): 155 lines with >=8 hex
+Expected classification (spec section 16, v0.4 frozen): 155 lines with >=8 hex
 = 139 label:HEX lines (every string caught) + 16 non-label lines (13 lines
 whose every string is uncaught: 2 map decompositions + 11 prose lines; 3
 lines with at least one caught string: 15.8 wrong-password line, 15.11 relay
 common-input line, 15.13 CRL common-input line). 170 strings flipped, 27
 uncaught, all in the 13 exit-0 lines' duplicate copies or map decompositions
 (the V13 common-input line's rekey_nonce is a repeat of the V7 published
-value). No vector or execution-logic change in v0.4.22, so the classification
-is unchanged from v0.4.21.
+value). No vector change in the v0.4 freeze (2026-12-13), so the
+classification is unchanged from v0.4.22. The only execution-logic change
+is spec-file selection: a two-component file (v0.4) is the frozen release
+and outranks three-component drafts (v0.4.22) of the same line.
 
 The spec file is read and written as BYTES (v0.4.12, DeepSeek P1-2): the
 old text-mode read/write silently converted CRLF to LF on Linux while the
@@ -69,8 +71,16 @@ def wire_path():
         cands = glob.glob(os.path.join(base, "wire", "ajp1-wire-v*.md"))
         if cands:
             def ver(p):
-                m = re.search(r"v(\d+)\.(\d+)\.(\d+)\.md$", p)
-                return tuple(map(int, m.groups())) if m else (0, 0, 0)
+                m = re.search(r"v(\d+)\.(\d+)(?:\.(\d+))?\.md$", p)
+                if not m:
+                    return (0, 0, 0, 0)
+                major, minor, patch = m.groups()
+                # A two-component file (v0.4) is the frozen release of that
+                # line and outranks every three-component draft (v0.4.22)
+                # of the same line; a higher minor line still wins overall.
+                if patch is None:
+                    return (int(major), int(minor), 1, 0)
+                return (int(major), int(minor), 0, int(patch))
             return max(cands, key=ver)
     raise SystemExit("wire spec .md not found (looked in wire/ next to tools/ and cwd)")
 
